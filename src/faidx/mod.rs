@@ -103,9 +103,9 @@ impl Reader {
                 &mut len_out,               //len
             )
         };
-        let vec =
-            unsafe { Vec::from_raw_parts(ptr as *mut u8, len_out as usize, len_out as usize) };
-        Ok(vec)
+        let sl =
+            unsafe { std::slice::from_raw_parts(ptr as *mut u8, len_out as usize) };
+        Ok(sl.to_vec())
     }
 
     /// Fetches the sequence and returns it as string.
