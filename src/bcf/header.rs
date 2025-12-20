@@ -65,7 +65,7 @@ custom_derive! {
 /// A BCF header.
 #[derive(Debug)]
 pub struct Header {
-    pub(crate) inner: *mut htslib::bcf_hdr_t,
+    pub inner: *mut htslib::bcf_hdr_t,
     pub subset: Option<SampleSubset>,
 }
 
@@ -269,19 +269,19 @@ pub enum HeaderRecord {
 
 #[derive(Debug)]
 pub struct HeaderView {
-    pub(crate) inner: *mut htslib::bcf_hdr_t,
+    pub inner: *mut htslib::bcf_hdr_t,
 }
 
 unsafe impl Send for HeaderView {}
 unsafe impl Sync for HeaderView {}
 
 impl HeaderView {
-    pub(crate) fn new(inner: *mut htslib::bcf_hdr_t) -> Self {
+    pub fn new(inner: *mut htslib::bcf_hdr_t) -> Self {
         HeaderView { inner }
     }
 
     #[inline]
-    fn inner(&self) -> htslib::bcf_hdr_t {
+    pub fn inner(&self) -> htslib::bcf_hdr_t {
         unsafe { *self.inner }
     }
 
